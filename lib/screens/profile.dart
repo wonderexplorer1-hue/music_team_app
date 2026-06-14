@@ -1,3 +1,4 @@
+import 'package:amplify_auth_cognito/amplify_auth_cognito.dart';
 import 'package:amplify_flutter/amplify.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
@@ -16,10 +17,13 @@ class Profile extends StatefulWidget {
 
 class _ProfileState extends State<Profile> {
   bool isDisabled = false;
+  AuthUser _user;
 
   void _signOut() async {
-    await Amplify.Auth.signOut();
-    Phoenix.rebirth(context);
+    await Amplify.Auth.signOut().then((value) {
+      User().reset();
+      Phoenix.rebirth(context);
+    });
   }
 
   void _upDateUserData(int color) async {
@@ -47,6 +51,17 @@ class _ProfileState extends State<Profile> {
     setState(() {
       isDisabled = false;
     });
+  }
+
+  @override
+  void initState() {
+    User().getUser()
+    .then((user) {
+      setState(() {
+        _user = user;
+      });
+    });
+    super.initState();
   }
   
   @override
@@ -82,6 +97,13 @@ class _ProfileState extends State<Profile> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
+            Container(
+              alignment: Alignment.center,
+              child: Text(
+                _user == null ? "" : _user.username
+              ),
+            ),
+
             Container(
               margin: EdgeInsets.only(bottom: 10),
               child: Text(

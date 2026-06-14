@@ -17,9 +17,9 @@ Future<void> configureAmplify() async {
   final _dsPlugin = AmplifyDataStore(modelProvider: ModelProvider.instance);
   final _analyticsPlugin = AmplifyAnalyticsPinpoint();
   final _authPlugin = AmplifyAuthCognito();
-  final _api = AmplifyAPI();
+  final api = AmplifyAPI();
 
-  await Amplify.addPlugins([ _api, _dsPlugin, _authPlugin, _analyticsPlugin]);
+  await Amplify.addPlugins([ api, _dsPlugin, _authPlugin, _analyticsPlugin]);
 
   try {
     // Once Plugins are added, configure Amplify

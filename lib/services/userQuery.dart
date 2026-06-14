@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:amplify_flutter/amplify.dart';
 import 'package:amplify_auth_cognito/amplify_auth_cognito.dart';
 import 'package:flutter/material.dart';
@@ -43,6 +41,11 @@ class User {
     } else {
       return _userAttributes;
     }
+  }
+
+  void reset() {
+    _user = null;
+    _userAttributes = null;
   }
 }
 

@@ -173,11 +173,11 @@ class AdditionalInfo extends StatelessWidget {
           'password': loginData.password 
         }
       );
-    } on AuthException catch (_) {
-      // print(e);
+    } on AuthException catch (e) {
+      print(e);
       showError(
         context, 
-        'Something went wrong, please check internet connection and try again'
+        e.message
       );
     }
   }
@@ -224,12 +224,12 @@ class AdditionalInfo extends StatelessWidget {
                           Icons.account_circle_rounded,
                         )
                       ),
-                      sizedBox,
-                      CustomTextInput(
-                        controller: _roleController, 
-                        labelText: 'Musician Role (optional)', 
-                        icon: Icon(Icons.account_circle_rounded),
-                      ),
+                      // sizedBox,
+                      // CustomTextInput(
+                      //   controller: _roleController, 
+                      //   labelText: 'Musician Role (optional)', 
+                      //   icon: Icon(Icons.account_circle_rounded),
+                      // ),
                       sizedBox,
                       CustomTextInput(
                         controller: _orgIdController, 

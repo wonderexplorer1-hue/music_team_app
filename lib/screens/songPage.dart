@@ -1,6 +1,5 @@
 
 import 'package:flutter/material.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:lgcogpraiseteam/components/showAlert.dart';
 import 'package:lgcogpraiseteam/entry/dashboard.dart';
@@ -404,13 +403,13 @@ class AddFileOptions extends StatelessWidget {
 //  setState(() => _loadingPath = true);
     try {
       // _directoryPath = null;
-      await FilePicker.platform.pickFiles(
-        // type: _pickingType,
-        allowMultiple: true,
-        // allowedExtensions: (_extension?.isNotEmpty ?? false)
-        //     ? _extension?.replaceAll(' ', '').split(',')
-        //     : null,
-      );
+      // await FilePicker.platform.pickFiles(
+      //   // type: _pickingType,
+      //   allowMultiple: true,
+      //   // allowedExtensions: (_extension?.isNotEmpty ?? false)
+      //   //     ? _extension?.replaceAll(' ', '').split(',')
+      //   //     : null,
+      // );
     } on PlatformException catch (e) {
       print("Unsupported operation" + e.toString());
     } catch (ex) {
